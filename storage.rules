@@ -1,0 +1,19 @@
+rules_version = '2';
+// Fotos: cada usuario sólo sube a su propia carpeta fotos/{uid}/...
+// Sólo imágenes JPEG/PNG/WebP de hasta 8 MB. Nadie puede borrar ni sobreescribir desde el cliente
+// (la retención de 6 meses / garantía + 1 mes la aplica el cron del servidor).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /fotos/{uid}/{rest=**} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow update, delete: if false;
+    }
+    match /{all=**} {
+      allow read, write: if false;
+    }
+  }
+}
