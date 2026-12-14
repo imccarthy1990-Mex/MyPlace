@@ -7,6 +7,13 @@
       "source": "latent-spaces/brag",
       "sourceType": "github"
     },
+    "brag-slim": {
+      "commit": "06379432a9243c951dfcc051153be18d2d261044",
+      "computedHash": "dfdaf2ec5dd2f10efbb169350b228b58fb5cab03d2f2079e26cbbba5e0fea0e7",
+      "skillPath": "skills/brag-slim/SKILL.md",
+      "source": "latent-spaces/brag",
+      "sourceType": "github"
+    },
     "remotion-best-practices": {
       "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       "computedHash": "c19ef36c4ed94874ad98d846e01c9a16a996601e73f37ac473fd0e2e0f293b01",
