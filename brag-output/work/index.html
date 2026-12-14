@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="app.css">
+<style>
+  html,body{margin:0;padding:0;background:#020617;}
+  body{font-family:Inter, ui-sans-serif, system-ui, sans-serif;}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#020617;color:#fff;}
+  .abs{position:absolute;}
+  .glow{position:absolute;border-radius:50%;filter:blur(120px);}
+  .tx{will-change:transform,opacity;transform-origin:center;}
+  .kicker{font-size:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#34d399;}
+  .head{font-size:86px;line-height:1.04;font-weight:800;letter-spacing:-.025em;color:#fff;}
+  .sub{font-size:38px;line-height:1.3;font-weight:500;color:#cbd5e1;}
+  .bubble{position:absolute;max-width:470px;padding:16px 22px;border-radius:24px;font-size:28px;font-weight:500;white-space:nowrap;line-height:1.2;}
+  .bin{left:34px;background:#334155;color:#f1f5f9;border-bottom-left-radius:8px;}
+  .bout{right:34px;background:#047857;color:#ecfdf5;border-bottom-right-radius:8px;}
+  .chip{display:inline-block;padding:14px 30px;margin:0 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);font-size:34px;font-weight:600;color:#e2e8f0;}
+  /* phone */
+  #phone{left:1215px;top:62px;width:418px;height:828px;transform-origin:top left;}
+  .bezel{position:absolute;inset:0;border-radius:62px;background:#0b1220;box-shadow:0 0 0 2px #334155, 0 40px 120px rgba(0,0,0,.6), 0 0 80px rgba(16,185,129,.12);}
+  .screen{position:absolute;left:14px;top:14px;width:390px;height:800px;border-radius:48px;overflow:hidden;}
+  .notch{position:absolute;left:50%;top:10px;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#000;z-index:80;}
+  .scr{position:absolute;left:0;right:0;top:0;bottom:0;}
+  /* camera art */
+  .counter{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#9a7656,#5b4130 55%,#2c1f17);}
+  .plate{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffffff 0 38%,#e5e7eb 39% 52%,#f8fafc 53% 66%,#d1d5db 67% 70%,transparent 71%);box-shadow:0 10px 24px rgba(0,0,0,.35);}
+  .cup{position:absolute;border-radius:50%;background:radial-gradient(circle,#3b2416 0 40%,#f1f5f9 41% 62%,#cbd5e1 63% 68%,transparent 69%);box-shadow:0 8px 18px rgba(0,0,0,.35);}
+  .glass{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08) 0 50%,rgba(255,255,255,.55) 51% 58%,rgba(255,255,255,.12) 59% 66%,transparent 67%);}
+  .stamp{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);padding:8px 12px 10px;font:bold 14px/1.45 sans-serif;color:#fff;}
+  #tap{left:0;top:0;width:0;height:0;z-index:200;}
+  #tap .dot{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 16px rgba(0,0,0,.35);}
+  #tap .ring{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.9);}
+  /* browser */
+  #browser{left:0;top:0;width:1180px;transform-origin:top left;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1.5px #334155,0 40px 120px rgba(0,0,0,.6);}
+  .chrome{height:40px;background:#1e293b;display:flex;align-items:center;gap:8px;padding:0 16px;}
+  .chrome i{width:12px;height:12px;border-radius:50%;display:block;}
+  .tab{margin-left:18px;padding:6px 16px;border-radius:8px 8px 0 0;background:#0f172a;color:#cbd5e1;font-size:13px;}
+  #hl{border:4px solid #34d399;border-radius:12px;box-shadow:0 0 0 6px rgba(52,211,153,.18),0 0 40px rgba(52,211,153,.45);}
+  #flash{position:absolute;inset:0;background:#fff;z-index:90;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="g1" style="width:900px;height:900px;background:rgba(16,185,129,.22);"></div>
+  <div class="glow" id="g2" style="width:1000px;height:1000px;background:rgba(14,165,233,.16);"></div>
+
+  <!-- S1 HOOK -->
+  <div id="panel" class="abs tx" style="left:650px;top:110px;width:620px;height:860px;border-radius:40px;background:rgba(30,41,59,.72);border:1.5px solid rgba(148,163,184,.18);overflow:hidden;">
+    <div style="position:absolute;left:0;right:0;top:0;height:96px;border-bottom:1.5px solid rgba(148,163,184,.15);display:flex;align-items:center;gap:18px;padding:0 30px;background:rgba(15,23,42,.6);z-index:5">
+      <div style="width:56px;height:56px;border-radius:50%;background:#0f766e;display:flex;align-items:center;justify-content:center;font-size:28px;">🌴</div>
+      <div><div style="font-size:28px;font-weight:700">Grupo Ops</div><div id="unread" style="font-size:20px;color:#94a3b8">128 mensajes sin leer</div></div>
+    </div>
+    <div id="bubbles"></div>
+  </div>
+  <div id="h1" class="abs tx head" style="left:0;width:1920px;top:470px;text-align:center;font-size:124px;text-shadow:0 10px 50px rgba(0,0,0,.7)">Esto no es un sistema.</div>
+
+  <!-- S2 REVEAL -->
+  <div id="s2k" class="abs tx kicker" style="left:0;width:1920px;top:330px;text-align:center;">Para el equipo de MyPlace</div>
+  <div id="s2w" class="abs tx" style="left:0;width:1920px;top:380px;text-align:center;font-size:168px;font-weight:800;letter-spacing:-.035em;">MyPlace <span style="font-weight:400;color:#94a3b8">Ops</span></div>
+  <div id="s2c" class="abs" style="left:0;width:1920px;top:640px;text-align:center;">
+    <span class="chip tx" id="c0">Housekeeping</span><span class="chip tx" id="c1">Mantenimiento</span><span class="chip tx" id="c2">CFE</span><span class="chip tx" id="c3">Inventario</span>
+  </div>
+
+  <!-- LEFT TEXT BLOCKS -->
+  <div id="t3" class="abs" style="left:150px;top:0;height:1080px;width:960px;display:flex;flex-direction:column;justify-content:center;gap:26px;">
+    <div class="kicker tx" id="t3k">1 · Limpieza</div>
+    <div class="head tx" id="t3h">Checklist con foto obligatoria.</div>
+    <div class="sub tx" id="t3s">Cámara en vivo. Fecha, hora y GPS sellados.</div>
+  </div>
+  <div id="t4" class="abs" style="left:150px;top:0;height:1080px;width:960px;display:flex;flex-direction:column;justify-content:center;gap:26px;">
+    <div class="kicker tx" id="t4k">2 · CFE</div>
+    <div class="head tx" id="t4h">La luz, por estancia.</div>
+    <div class="sub tx" id="t4s">Alerta si se pasa del promedio de esa unidad.</div>
+  </div>
+  <div id="t5" class="abs" style="left:134px;top:78px;width:1650px;">
+    <div class="kicker tx" id="t5k">3 · Reportes</div>
+    <div style="display:flex;align-items:baseline;gap:44px;margin-top:14px">
+      <div class="head tx" id="t5h" style="font-size:76px;white-space:nowrap">La celda D21 se llena sola.</div>
+      <div class="sub tx" id="t5s" style="font-size:32px;white-space:nowrap">CSV directo a Excel, listo para pegar.</div>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div id="phone" class="abs">
+    <div class="bezel"></div>
+    <div class="screen bg-slate-50 text-slate-900 antialiased">
+      <div class="notch"></div>
+      <!-- Shell header (mobile) -->
+      <header class="absolute inset-x-0 top-0 z-40 border-b border-slate-200 bg-white" style="padding-top:44px">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="font-bold text-slate-900">MyPlace <span class="font-normal text-slate-500">Ops</span></span>
+          <div class="flex items-center gap-2"><button class="rounded-md border px-2 py-1 text-sm">☰</button></div>
+        </div>
+      </header>
+
+      <!-- Checklist -->
+      <div id="scrCheck" class="scr" style="top:97px">
+        <main class="px-4 py-5">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h1 class="text-xl font-bold text-slate-900">Turnover (salida)</h1>
+            <span class="rounded-lg bg-slate-900 px-3 py-1 text-sm text-white">⏱ <span class="font-mono" id="timer">0:41:07</span></span>
+          </div>
+          <p class="-mt-3 mb-4 text-sm text-slate-500" id="ckSub">Plantilla v3 · 30/33 items · 1 fotos pendientes</p>
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mb-3">
+            <p class="mb-1 text-sm font-bold uppercase tracking-wide text-slate-500">Cocina</p>
+            <!-- vajilla -->
+            <div class="border-b border-slate-100 py-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1"><p class="text-sm font-medium">Set completo de vajilla (foto de respaldo)</p><p class="text-xs text-red-600">Requiere foto</p></div>
+                <div class="flex gap-1"><button id="okVaj" class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">OK</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Falta</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Dañado</button></div>
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <button id="fotoVajilla" class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm border-red-400 text-red-700"><span>📷</span><span>Foto obligatoria</span></button>
+                <button id="fotoVajillaOk" class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm border-emerald-500 text-emerald-700" style="display:none"><span class="h-10 w-10 rounded" style="display:block;overflow:hidden;position:relative"><span class="counter"></span><span class="plate" style="left:4px;top:6px;width:22px;height:22px"></span><span class="cup" style="left:22px;top:20px;width:14px;height:14px"></span></span><span>Repetir foto</span></button>
+              </div>
+            </div>
+            <!-- copas -->
+            <div class="border-b border-slate-100 py-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1"><p class="text-sm font-medium">Copas de vino<span class="ml-1 text-slate-500">(esperado: 8)</span></p></div>
+                <div class="flex gap-1"><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">OK</button><button id="faltaCopas" class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Falta</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Dañado</button></div>
+              </div>
+              <div id="copasExtra" class="mt-2 flex flex-wrap items-center gap-2" style="display:none">
+                <input id="copasIn" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-500 focus:outline-none !w-40" placeholder="¿Cuántas faltan?">
+                <input class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm !w-auto flex-1" placeholder="Nota (opcional)">
+              </div>
+            </div>
+            <!-- platos -->
+            <div class="border-b border-slate-100 py-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1"><p class="text-sm font-medium">Platos trinche<span class="ml-1 text-slate-500">(esperado: 8)</span></p></div>
+                <div class="flex gap-1"><button id="okPlatos" class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">OK</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Falta</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Dañado</button></div>
+              </div>
+            </div>
+            <!-- tazas -->
+            <div class="border-b border-slate-100 py-3 last:border-0">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1"><p class="text-sm font-medium">Tazas<span class="ml-1 text-slate-500">(esperado: 8)</span></p></div>
+                <div class="flex gap-1"><button class="rounded-md px-3 py-2 text-xs font-semibold bg-emerald-600 text-white">OK</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Falta</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Dañado</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mb-3">
+            <p class="mb-1 text-sm font-bold uppercase tracking-wide text-slate-500">Equipos</p>
+            <div class="py-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1"><p class="text-sm font-medium">A/C enciende y enfría en todas las áreas</p></div>
+                <div class="flex gap-1"><button class="rounded-md px-3 py-2 text-xs font-semibold bg-emerald-600 text-white">OK</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Falta</button><button class="rounded-md px-3 py-2 text-xs font-semibold bg-slate-100 text-slate-700">Dañado</button></div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div class="absolute inset-x-0 border-t bg-white p-3" style="bottom:0;padding-bottom:26px">
+          <div class="flex gap-2">
+            <button class="rounded-lg px-4 py-2 text-sm font-medium border border-slate-300 bg-white text-slate-800 flex-1">Marcar resto OK</button>
+            <button id="btnEnviar" class="rounded-lg px-4 py-2 text-sm font-medium bg-emerald-600 text-white flex-[2] opacity-50">Faltan 1 fotos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera (CameraCapture) -->
+      <div id="cam" class="absolute inset-0 z-50 flex flex-col bg-black text-white" style="padding-top:44px;padding-bottom:20px">
+        <div class="flex items-center justify-between p-3 text-sm"><span class="truncate pr-2">Set completo de vajilla (foto de respaldo)</span><span class="text-green-400">GPS ✓</span></div>
+        <div class="relative flex-1 overflow-hidden">
+          <div id="view" style="position:absolute;inset:-20px;">
+            <div class="counter"></div>
+            <div class="plate" style="left:40px;top:120px;width:190px;height:190px"></div>
+            <div class="plate" style="left:56px;top:110px;width:160px;height:160px;opacity:.95"></div>
+            <div class="plate" style="left:210px;top:250px;width:170px;height:170px"></div>
+            <div class="cup" style="left:70px;top:350px;width:96px;height:96px"></div>
+            <div class="cup" style="left:150px;top:420px;width:96px;height:96px"></div>
+            <div class="glass" style="left:250px;top:90px;width:110px;height:110px"></div>
+            <div class="glass" style="left:300px;top:160px;width:90px;height:90px"></div>
+            <div style="position:absolute;left:40px;top:470px;width:300px;height:14px;border-radius:7px;background:linear-gradient(90deg,#cbd5e1,#f8fafc,#94a3b8);transform:rotate(-8deg);box-shadow:0 6px 12px rgba(0,0,0,.4)"></div>
+            <div style="position:absolute;left:60px;top:500px;width:280px;height:12px;border-radius:6px;background:linear-gradient(90deg,#cbd5e1,#f8fafc,#94a3b8);transform:rotate(-6deg);box-shadow:0 6px 12px rgba(0,0,0,.4)"></div>
+          </div>
+          <div id="stampBox" class="stamp" style="display:none">14/12/2026, 10:42:18<br>16.80127, -99.86432 ±6m<br>Set completo de vajilla (foto de respaldo)</div>
+          <div id="flash" style="opacity:0"></div>
+        </div>
+        <div class="flex gap-3 p-4">
+          <button class="flex-1 rounded-lg bg-white/15 py-3">Cancelar</button>
+          <button id="btnShutter" class="flex-[2] rounded-lg bg-emerald-600 py-3 font-semibold">📷 Tomar foto</button>
+          <button id="btnRepetir" class="flex-1 rounded-lg bg-white/15 py-3" style="display:none">Repetir</button>
+          <button id="btnUsar" class="flex-1 rounded-lg bg-emerald-600 py-3 font-semibold" style="display:none">Usar foto</button>
+        </div>
+      </div>
+
+      <!-- Done -->
+      <div id="scrDone" class="scr" style="top:97px">
+        <main class="px-4 py-5" style="padding-top:150px">
+          <div id="doneCard" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mx-auto max-w-md text-center">
+            <p class="text-4xl">✅</p>
+            <p class="mt-2 font-semibold">Checklist enviado</p>
+            <p class="text-sm text-slate-600">Duración: 42 min · 2 movimientos de inventario · 0 tickets de Mtto</p>
+            <button class="rounded-lg px-4 py-2 text-sm font-medium bg-slate-900 text-white mt-4">Volver</button>
+          </div>
+        </main>
+      </div>
+
+      <!-- CFE -->
+      <div id="scrCfe" class="scr" style="top:97px">
+        <main class="px-4 py-5">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h1 class="text-xl font-bold text-slate-900">Lecturas CFE</h1>
+            <button class="rounded-lg px-4 py-2 text-sm font-medium border border-slate-300 bg-white text-slate-800">+ Estancia manual</button>
+          </div>
+          <div id="cf0" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><p class="font-semibold">GH01 Bali · Huésped</p><p class="text-xs text-slate-500">10 dic 2026, 15:00 → 13 dic 2026, 11:00 · Guesty</p></div>
+              <div class="text-right text-sm"><p>84 kWh · <b>28 kWh/día</b></p><span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium bg-emerald-100 text-emerald-800">normal (2%)</span></div>
+            </div>
+          </div>
+          <div id="cf1" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><p class="font-semibold">GH02 Bermuda · Huésped</p><p class="text-xs text-slate-500">9 dic 2026, 15:00 → 13 dic 2026, 12:00 · Guesty</p></div>
+              <div class="text-right text-sm"><p>156 kWh · <b>39 kWh/día</b></p><span id="cfAlert" class="inline-block rounded-full px-2 py-0.5 text-xs font-medium bg-red-100 text-red-800">+41% vs. promedio (27.7)</span></div>
+            </div>
+          </div>
+          <div id="cf2" class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div><p class="font-semibold">GH03 Bermuda · Huésped</p><p class="text-xs text-slate-500">13 dic 2026, 16:00 → 17 dic 2026, 11:00 · Guesty</p></div>
+              <div class="text-right text-sm"><p class="text-slate-600">Entrada: 18204 kWh</p></div>
+            </div>
+            <button class="rounded-lg px-4 py-2 text-sm font-medium border border-slate-300 bg-white text-slate-800 mt-2">Capturar lectura de salida</button>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROWSER (Reportes) -->
+  <div id="browser" class="abs">
+    <div class="chrome"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i><span class="tab">MyPlace Ops — Reportes</span></div>
+    <div class="min-h-screen bg-slate-50 text-slate-900 antialiased" style="min-height:0;height:468px;position:relative">
+      <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <span class="font-bold text-slate-900">MyPlace <span class="font-normal text-slate-500">Ops</span></span>
+          <nav class="flex gap-1">
+            <span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Dashboard</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Limpieza</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Revisiones</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Tickets Mtto</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Equipos</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">CFE</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Inventario</span><span class="rounded-md px-3 py-1.5 text-sm bg-slate-900 text-white">Reportes</span><span class="rounded-md px-3 py-1.5 text-sm text-slate-700">Reportar falla</span>
+          </nav>
+          <span class="text-sm text-slate-600 underline">Salir</span>
+        </div>
+      </header>
+      <main class="mx-auto max-w-6xl px-4 py-5">
+        <div class="mb-4 flex items-center justify-between gap-2">
+          <h1 class="text-xl font-bold text-slate-900">Reporte contable mensual</h1>
+          <button id="btnCsv" class="rounded-lg px-4 py-2 text-sm font-medium bg-slate-900 text-white">Exportar CSV</button>
+        </div>
+        <div class="mb-4 flex flex-wrap gap-2">
+          <span class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">Punta Marqués ▾</span>
+          <span class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">Nov ▾</span>
+          <span class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" style="width:112px">2026</span>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm overflow-x-auto">
+          <table class="w-full min-w-[900px] text-sm">
+            <thead class="text-left text-xs text-slate-500">
+              <tr><th class="py-1">Unidad</th><th class="text-right">Mano de obra</th><th class="text-right">Consumibles</th><th class="text-right">Vajilla/blancos</th><th class="text-right">Mtto reactivo</th><th class="text-right">Mtto preventivo</th><th class="text-right" id="thD21" style="padding-left:40px">Gastos operación (D21)</th></tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">"Gastos operación" es el valor que hoy se escribe a mano en la celda D21 de cada tab mensual del Estado de Resultados. Mano de obra = minutos de limpieza × tarifa/hora del empleado.</p>
+      </main>
+      <div id="toast" class="absolute rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-sm" style="right:24px;bottom:14px">⬇ gastos-operacion-2026-11.csv · descargado</div>
+    </div>
+  </div>
+  <div id="hl" class="abs"></div>
+
+  <!-- S6 OUTRO -->
+  <div id="o1" class="abs tx head" style="left:0;width:1920px;top:330px;text-align:center;font-size:120px">Menos WhatsApp.</div>
+  <div id="o2" class="abs tx head" style="left:0;width:1920px;top:470px;text-align:center;font-size:120px;color:#34d399">Más operación.</div>
+  <div id="o3" class="abs tx" style="left:0;width:1920px;top:670px;text-align:center;font-size:60px;font-weight:800;letter-spacing:-.03em">MyPlace <span style="font-weight:400;color:#94a3b8">Ops</span></div>
+  <div id="o4" class="abs tx" style="left:0;width:1920px;top:760px;text-align:center;font-size:30px;font-weight:500;color:#94a3b8">Piloto: Punta Marqués, Acapulco</div>
+
+  <div id="tap" class="abs"><div class="ring"></div><div class="dot"></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+function T(el,{o=1,x=0,y=0,s=1,r=0,b=0}={}){
+  if(typeof el==='string') el=$(el);
+  el.style.opacity=o; el.style.display=o<=0.001?'none':'';
+  el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+  el.style.filter=b>0.05?`blur(${b}px)`:'none';
+}
+// standard in/out: enter at a, leave by b
+function io(t,a,b,ind=.35,outd=.25){
+  if(t<a||t>=b) return {o:0,i:0,u:1};
+  const i=eo(P(t,a,a+ind)), u=eio(P(t,b-outd,b));
+  return {o:i*(1-u), i, u};
+}
+function fade(el,t,a,b,{dy=36,ind=.35,outd=.25,s0=1}={}){
+  const v=io(t,a,b,ind,outd);
+  T(el,{o:v.o,y:(1-v.i)*dy - v.u*28, s:s0+(1-s0)*v.i});
+}
+const mxn=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+
+// bubbles
+const BUB=[['in','¿Ya quedó la GH02?'],['out','Voy para allá'],['in','📷 IMG_2231.jpg'],['in','¿Quién tomó la lectura de luz?'],['out','Faltan 2 copas 🍷'],['in','El A/C de Bali no enfría'],['in','¿Y la factura del técnico?'],['out','¿Cuál técnico?'],['in','¿Alguien?'],['in','📷 IMG_2232.jpg']];
+const BT=BUB.map((_,i)=>i*0.25);
+BUB.forEach(([k,txt],i)=>{const d=document.createElement('div');d.className='bubble '+(k==='in'?'bin':'bout');d.id='b'+i;d.textContent=txt;$('bubbles').appendChild(d);});
+
+// report rows
+const ROWS=[['GH01 Bali',[4860,1312,410,0,1850]],['GH02 Bermuda',[5220,1498,1280,2400,0]],['GH03 Bermuda',[3960,1040,90,650,1850]]];
+ROWS.forEach(([n],r)=>{const tr=document.createElement('tr');tr.className='border-t border-slate-100';tr.innerHTML=`<td class="py-1 font-medium">${n}</td>`+[0,1,2,3,4,5].map(c=>`<td class="text-right ${c===5?'font-bold':''}" ${c===5?'style="padding-left:40px"':''} id="v${r}_${c}"></td>`).join('');$('tb').appendChild(tr);});
+{const tr=document.createElement('tr');tr.className='border-t-2 border-slate-300 font-semibold';tr.innerHTML='<td class="py-1">Total</td>'+[0,1,2,3,4,5].map(c=>`<td class="text-right" id="vt_${c}"></td>`).join('');$('tb').appendChild(tr);}
+
+function setBtn(id,on,cls){const e=$(id);e.className=e.className.replace(/bg-slate-100 text-slate-700|bg-emerald-600 text-white|bg-amber-500 text-white/,on?cls:'bg-slate-100 text-slate-700');}
+function rect(id){const r=$(id).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,r};}
+
+const TAPS=[[6.5,'okPlatos'],[7.0,'faltaCopas'],[7.5,'fotoVajilla'],[8.25,'btnShutter'],[8.75,'btnUsar'],[9.75,'btnEnviar'],[17.5,'btnCsv']];
+const PHS=1.15;
+
+window.render=function(t){
+  // background glow drift
+  T('g1',{x:-200+Math.sin(t*.35)*90,y:-260+Math.cos(t*.3)*60});
+  T('g2',{x:1150+Math.cos(t*.28)*90,y:420+Math.sin(t*.33)*70});
+
+  // ---------- S1 ----------
+  if(t<3.0){
+    const out=eio(P(t,2.75,3.0));
+    const p=$('panel');
+    p.style.display='';
+    const dim=P(t,1.0,1.3);
+    p.style.opacity=1-out;
+    p.style.transform=`scale(${(1-0.03*dim)*(1-0.25*out)})`;
+    p.style.filter=`brightness(${1-0.62*dim}) blur(${3*dim}px)`;
+    let k=0; BT.forEach(bt=>k+=eo(P(t,bt,bt+0.22)));
+    BUB.forEach((_,i)=>{const e=$('b'+i);const a=P(t,BT[i],BT[i]+0.18);
+      if(t<BT[i]){e.style.display='none';return;}
+      e.style.display='';e.style.opacity=eo(a);
+      const y=860-46-64-(k-1-i)*84;
+      e.style.top=y+'px';e.style.transform=`scale(${0.8+0.2*back(a)})`;e.style.transformOrigin=BUB[i][0]==='in'?'left bottom':'right bottom';});
+    $('unread').textContent=(128+Math.floor(k))+' mensajes sin leer';
+    const h=io(t,1.0,3.0,.3,.25);
+    T('h1',{o:h.o,s:1.18-0.18*eo(P(t,1.0,1.3)),y:-h.u*30});
+  } else { T('panel',{o:0}); T('h1',{o:0}); }
+
+  // ---------- S2 ----------
+  fade($('s2k'),t,3.15,6.0);
+  {const v=io(t,3.0,6.0,.4,.25); T('s2w',{o:v.o,s:0.92+0.08*v.i,b:(1-v.i)*12,y:-v.u*28});}
+  [3.5,3.75,4.0,4.25].forEach((a,i)=>{const v=io(t,a,6.0,.3,.25);T('c'+i,{o:v.o,y:(1-back(P(t,a,a+.3)))*40-v.u*28});});
+
+  // ---------- S3 / S4 text ----------
+  fade($('t3k'),t,6.05,11.5); fade($('t3h'),t,6.15,11.5); fade($('t3s'),t,6.35,11.5);
+  fade($('t4k'),t,11.5,15.0); fade($('t4h'),t,11.6,15.0); fade($('t4s'),t,11.8,15.0);
+
+  // ---------- PHONE ----------
+  if(t>=6.0&&t<15.05){
+    const i=eo(P(t,6.0,6.5)), u=eio(P(t,14.75,15.05));
+    $('phone').style.display='';
+    $('phone').style.opacity=i*(1-u);
+    $('phone').style.transform=`translate(${(1-i)*260+u*320}px,0) scale(${PHS})`;
+    // checklist states
+    $('timer').textContent=(()=>{const s=41*60+7+Math.floor(Math.max(0,t-6));return `0:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;})();
+    setBtn('okPlatos',t>=6.5,'bg-emerald-600 text-white');
+    setBtn('faltaCopas',t>=7.0,'bg-amber-500 text-white');
+    setBtn('okVaj',t>=8.75,'bg-emerald-600 text-white');
+    $('copasExtra').style.display=t>=7.0?'':'none';
+    $('copasIn').value=t>=7.3?'2':'';
+    $('fotoVajilla').style.display=t>=8.75?'none':'';
+    $('fotoVajillaOk').style.display=t>=8.75?'':'none';
+    const resp=30+(t>=6.5)+(t>=7.0)+(t>=8.75);
+    $('ckSub').textContent=`Plantilla v3 · ${resp}/33 items · ${t>=8.75?0:1} fotos pendientes`;
+    const be=$('btnEnviar');
+    if(t<8.75){be.textContent='Faltan 1 fotos';be.classList.add('opacity-50');}
+    else if(t<9.75){be.textContent='Enviar checklist';be.classList.remove('opacity-50');}
+    else {be.textContent='Enviando…';be.classList.add('opacity-50');}
+    // camera
+    if(t>=7.55&&t<9.2){
+      const ci=eo(P(t,7.55,7.85)), cu=eio(P(t,8.85,9.15));
+      $('cam').style.display='';
+      $('cam').style.transform=`translateY(${(1-ci)*800+cu*800}px)`;
+      const pv=t>=8.25;
+      $('stampBox').style.display=pv?'':'none';
+      $('btnShutter').style.display=pv?'none':'';
+      $('btnRepetir').style.display=pv?'':'none';
+      $('btnUsar').style.display=pv?'':'none';
+      $('flash').style.opacity=t>=8.25?(1-P(t,8.25,8.5))*0.9:0;
+      const w=pv?0:1;
+      $('view').style.transform=`translate(${Math.sin(t*2.1)*6*w}px,${Math.cos(t*1.7)*5*w}px) rotate(${Math.sin(t*1.3)*0.8*w}deg)`;
+    } else $('cam').style.display='none';
+    // screens
+    {const u2=eio(P(t,9.95,10.1)); T('scrCheck',{o:t<10.1?1-u2:0,y:-u2*20});}
+    {const v=io(t,10.1,11.5,.35,.2); T('scrDone',{o:v.o,x:-v.u*40}); T('doneCard',{s:0.85+0.15*back(P(t,10.1,10.45))});}
+    {const v=io(t,11.5,15.1,.35,.2); T('scrCfe',{o:v.o,x:(1-v.i)*70});
+      ['cf0','cf1','cf2'].forEach((id,j)=>{const a=11.55+j*0.15; T(id,{o:eo(P(t,a,a+.3)),y:(1-eo(P(t,a,a+.3)))*30});});
+      const al=P(t,12.5,12.85); T('cfAlert',{o:t<12.5?0:1,s:t<12.5?0.6:0.6+0.4*back(al)});
+      const pulse=t>=12.5?Math.max(0,1-P(t,12.5,13.6)):0;
+      $('cf1').style.boxShadow=t>=12.5?`0 0 0 ${3}px rgba(239,68,68,${0.25+0.5*pulse}), 0 0 ${30*pulse+6}px rgba(239,68,68,${0.5*pulse+0.1})`:'';
+    }
+  } else T('phone',{o:0});
+
+  // ---------- S5 ----------
+  fade($('t5k'),t,15.05,19.0); fade($('t5h'),t,15.15,19.0); fade($('t5s'),t,15.9,19.0);
+  if(t>=15.0&&t<19.0){
+    const v=io(t,15.0,19.0,.45,.25); const BS=1.4;
+    const b=$('browser'); b.style.display=''; b.style.opacity=v.o;
+    b.style.transform=`translate(${134}px,${312+(1-v.i)*120-v.u*30}px) scale(${BS})`;
+    const k=eo(P(t,15.45,16.45));
+    const tot=[0,0,0,0,0,0];
+    ROWS.forEach(([,vals],r)=>{const all=[...vals,vals.reduce((a,b)=>a+b,0)];all.forEach((x,c)=>{tot[c]+=x;$(`v${r}_${c}`).textContent=mxn(Math.round(x*k));});});
+    tot.forEach((x,c)=>$(`vt_${c}`).textContent=mxn(Math.round(x*k)));
+    $('btnCsv').style.transform=`scale(${t>=17.5&&t<17.65?0.94:1})`;
+    T('toast',{o:eo(P(t,17.6,17.9)),y:(1-eo(P(t,17.6,17.9)))*16});
+    // highlight D21 column
+    const a=$('thD21').getBoundingClientRect(), z=$('vt_5').getBoundingClientRect();
+    const hv=eo(P(t,16.5,16.8))*(1-v.u);
+    const hl=$('hl'); hl.style.display=hv>0?'':'none';
+    hl.style.left=(a.left+14)+'px'; hl.style.top=(a.top-10)+'px';
+    hl.style.width=(a.width-2)+'px'; hl.style.height=(z.bottom-a.top+20)+'px';
+    hl.style.opacity=hv; hl.style.transform=`scale(${1.06-0.06*eo(P(t,16.5,16.8))})`;
+  } else { T('browser',{o:0}); T('hl',{o:0}); }
+
+  // ---------- S6 ----------
+  {const a=io(t,19.05,22.5,.4,.01); T('o1',{o:a.o,y:(1-a.i)*40});}
+  {const a=io(t,19.3,22.5,.4,.01); T('o2',{o:a.o,y:(1-a.i)*40});}
+  {const a=io(t,19.7,22.5,.4,.01); T('o3',{o:a.o,y:(1-a.i)*30});}
+  {const a=io(t,19.9,22.5,.4,.01); T('o4',{o:a.o,y:(1-a.i)*20});}
+
+  // ---------- TAP ----------
+  let shown=false;
+  for(const [tt,id] of TAPS){
+    if(t>=tt-0.22&&t<tt+0.35){
+      const e=$(id); if(!e||e.offsetParent===null) continue;
+      const {x,y}=rect(id);
+      const tap=$('tap'); tap.style.display=''; tap.style.left=x+'px'; tap.style.top=y+'px';
+      const ap=eo(P(t,tt-0.22,tt-0.05)), dp=1-P(t,tt+0.15,tt+0.35);
+      const press=t>=tt&&t<tt+0.12?0.82:1;
+      tap.querySelector('.dot').style.opacity=ap*dp; tap.querySelector('.dot').style.transform=`scale(${press*(0.7+0.3*ap)})`;
+      const rp=P(t,tt,tt+0.35); const ring=tap.querySelector('.ring');
+      ring.style.opacity=t>=tt?(1-rp)*0.9:0; ring.style.transform=`scale(${1+rp*1.6})`;
+      tap.style.opacity=1; tap.style.transform='none'; tap.style.filter='none';
+      shown=true; break;
+    }
+  }
+  if(!shown) $('tap').style.display='none';
+};
+window.ready=document.fonts.ready.then(()=>true);
+</script>
+</body>
+</html>
