@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #root .panel { position: absolute; inset: 0; }
+    #root .fill { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="wipes" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="wipes-p0" class="clip panel" data-start="4.53" data-duration="0.54" data-track-index="0"><div id="wipes-f0" class="fill" style="background:#B5532F"></div></div>
+    <div id="wipes-p1" class="clip panel" data-start="9.33" data-duration="0.54" data-track-index="0"><div id="wipes-f1" class="fill" style="background:#2B2420"></div></div>
+    <div id="wipes-p2" class="clip panel" data-start="16.53" data-duration="0.54" data-track-index="0"><div id="wipes-f2" class="fill" style="background:#B5532F"></div></div>
+    <div id="wipes-p3" class="clip panel" data-start="23.73" data-duration="0.54" data-track-index="0"><div id="wipes-f3" class="fill" style="background:#2B2420"></div></div>
+    <div id="wipes-p4" class="clip panel" data-start="30.93" data-duration="0.54" data-track-index="0"><div id="wipes-f4" class="fill" style="background:#B5532F"></div></div>
+    <div id="wipes-p5" class="clip panel" data-start="38.13" data-duration="0.54" data-track-index="0"><div id="wipes-f5" class="fill" style="background:#E8CB7A"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#wipes-f0", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 4.53).to("#wipes-f0", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 4.80);
+    tl.fromTo("#wipes-f1", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 9.33).to("#wipes-f1", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 9.60);
+    tl.fromTo("#wipes-f2", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 16.53).to("#wipes-f2", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 16.80);
+    tl.fromTo("#wipes-f3", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 23.73).to("#wipes-f3", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 24.00);
+    tl.fromTo("#wipes-f4", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 30.93).to("#wipes-f4", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 31.20);
+    tl.fromTo("#wipes-f5", { yPercent: 100 }, { yPercent: 0, duration: 0.27, ease: "power2.in" }, 38.13).to("#wipes-f5", { yPercent: -100, duration: 0.27, ease: "power2.out" }, 38.40);
+    tl.set({}, {}, 48);
+    window.__timelines["wipes"] = tl;
+  </script>
+</template>

@@ -1,0 +1,4 @@
+.hyperframes/
+node_modules/
+renders/*
+!renders/zacatecas119-vertical.mp4

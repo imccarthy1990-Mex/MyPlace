@@ -1,0 +1,67 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dmsans.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; --cream: #F3EDE3; --paper: #EAE0CF; --terra: #B5532F; --ink: #2B2420; --green: #3F7D6B; --gold: #E8CB7A; font-family: 'DM Sans', sans-serif; }
+    #root .serif { font-family: 'Fraunces', serif; font-weight: 400; }
+    #root .it { font-style: italic; }
+    #root .bg { position: absolute; inset: 0; }
+    #root .col { position: absolute; left: 130px; width: 640px; }
+    #root .wm { position: absolute; left: 90px; top: 1330px; font-family: 'Fraunces', serif; font-size: 560px; line-height: 1; letter-spacing: -20px; opacity: .07; white-space: nowrap; }
+    #edificio-bg { background: var(--cream); }
+    #edificio-art { position: absolute; left: 240px; top: 290px; width: 600px; height: 480px; }
+    #edificio-title { top: 800px; font-size: 92px; line-height: 1; color: var(--ink); }
+    #edificio-sub { top: 910px; font-size: 36px; color: var(--ink); opacity: .75; }
+    #edificio-stats { top: 990px; display: flex; gap: 10px; }
+    #edificio-stats > div { flex: 1; }
+    #edificio-stats .n { font-size: 130px; line-height: 1; color: var(--terra); }
+    #edificio-stats .l { font-size: 30px; color: var(--ink); margin-top: 8px; }
+  </style>
+  <div id="root" data-composition-id="edificio" data-width="1080" data-height="1920">
+    <div id="edificio-bg" class="bg"></div>
+    <div id="edificio-wm" class="wm" style="color:var(--ink)" data-layout-ignore>119</div>
+    <svg id="edificio-art" viewBox="0 0 600 480">
+      <g fill="none" stroke="#2B2420" stroke-width="6" stroke-linejoin="round">
+        <path id="edificio-shell" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M140 440 V100 H460 V440" />
+        <path id="edificio-street" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M90 440 H510" />
+        <path id="edificio-roof" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M150 100 V50 M250 100 V50 M350 100 V50 M450 100 V50 M140 50 H460" />
+      </g>
+      <g stroke="#2B2420" stroke-width="4">
+        <rect class="edificio-win" x="165" y="125" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="265" y="125" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="365" y="125" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="165" y="210" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="265" y="210" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="365" y="210" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="165" y="295" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="265" y="295" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect class="edificio-win" x="365" y="295" width="70" height="55" rx="6" fill="#B5532F" />
+        <rect id="edificio-local" x="165" y="370" width="270" height="60" rx="6" fill="#3F7D6B" />
+      </g>
+    </svg>
+    <div id="edificio-title" class="col serif">Zacatecas 119</div>
+    <div id="edificio-sub" class="col">Roma Norte, CDMX</div>
+    <div id="edificio-stats" class="col">
+      <div id="edificio-s1"><div class="n serif">9</div><div class="l">departamentos</div></div>
+      <div id="edificio-s2"><div class="n serif">14</div><div class="l">habitaciones</div></div>
+      <div id="edificio-s3"><div class="n serif">1</div><div class="l">local</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    const rise = (sel, at, y = 50, d = 0.7) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: E }, at);
+    tl.fromTo(["#edificio-shell", "#edificio-street"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.3, ease: "power2.inOut" }, 0);
+    tl.fromTo("#edificio-roof", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, 1.0);
+    // Windows light from the ground floor up.
+    tl.fromTo(gsap.utils.toArray(".edificio-win").reverse(), { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.12, ease: "none" }, 1.1);
+    tl.fromTo("#edificio-local", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.6);
+    rise("#edificio-title", 0.6);
+    tl.fromTo("#edificio-sub", { opacity: 0, y: 40 }, { opacity: 0.75, y: 0, duration: 0.7, ease: E }, 0.9);
+    rise("#edificio-s1", 1.7); rise("#edificio-s2", 2.1); rise("#edificio-s3", 2.5);
+    tl.fromTo("#edificio-wm", { x: 0 }, { x: -60, duration: 4.8, ease: "none" }, 0);
+    tl.set({}, {}, 4.8);
+    window.__timelines["edificio"] = tl;
+  </script>
+</template>

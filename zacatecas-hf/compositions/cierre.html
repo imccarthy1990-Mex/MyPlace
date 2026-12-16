@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dmsans.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; --cream: #F3EDE3; --paper: #EAE0CF; --terra: #B5532F; --ink: #2B2420; --green: #3F7D6B; --gold: #E8CB7A; font-family: 'DM Sans', sans-serif; }
+    #root .serif { font-family: 'Fraunces', serif; font-weight: 400; }
+    #root .it { font-style: italic; }
+    #root .bg { position: absolute; inset: 0; }
+    #root .col { position: absolute; left: 130px; width: 640px; }
+    #root .wm { position: absolute; left: 90px; top: 1330px; font-family: 'Fraunces', serif; font-size: 560px; line-height: 1; letter-spacing: -20px; opacity: .07; white-space: nowrap; }
+    #cierre-bg { background: var(--ink); }
+    #cierre-logo { position: absolute; left: 130px; top: 330px; width: 640px; }
+    #cierre-place { top: 560px; font-size: 32px; color: var(--cream); opacity: .85; }
+    #cierre-offer { top: 630px; font-size: 76px; line-height: 1.05; color: var(--gold); }
+    #cierre-rule { top: 840px; height: 3px; background: var(--cream); opacity: .3; transform-origin: left center; }
+    #cierre-legal { top: 875px; font-size: 28px; line-height: 1.35; color: var(--cream); opacity: .78; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-bg" class="bg"></div>
+    <div id="cierre-wm" class="wm" style="color:var(--cream)" data-layout-ignore>119</div>
+    <img id="cierre-logo" src="assets/roma119.png" alt="Roma 119 by MyPlace" />
+    <div id="cierre-place" class="col">Zacatecas 119 · Roma Norte, CDMX</div>
+    <div id="cierre-offer" class="col serif">Inversión desde<br />$1,000,000</div>
+    <div id="cierre-rule" class="col"></div>
+    <div id="cierre-legal" class="col" data-hold>Cifras estimadas, no garantizadas. Caso base del modelo: 79% de ocupación, USD 120 por noche, tipo de cambio $18, comisión del operador 22%, antes de impuestos. Los términos definitivos son los del contrato de fideicomiso.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "expo.out";
+    const rise = (sel, at, y = 50, d = 0.7) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: E }, at);
+    tl.fromTo("#cierre-logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.1, ease: E }, 0.15);
+    tl.fromTo("#cierre-place", { opacity: 0, y: 30 }, { opacity: 0.85, y: 0, duration: 0.7, ease: E }, 0.6);
+    rise("#cierre-offer", 0.9);
+    tl.fromTo("#cierre-rule", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: E }, 1.2);
+    tl.fromTo("#cierre-legal", { opacity: 0 }, { opacity: 0.78, duration: 0.7 }, 1.0);
+    tl.fromTo("#cierre-wm", { x: 0 }, { x: -60, duration: 9.6, ease: "none" }, 0);
+    tl.set({}, {}, 9.6);
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>
