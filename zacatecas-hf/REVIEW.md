@@ -7,7 +7,7 @@ Rebuild in HyperFrames (Apache-2.0) of the approved Remotion cut, so no Remotion
 - Editorial type (Fraunces + DM Sans, both OFL, shipped in assets/fonts), terracotta / cream / green / ink, gold only for the payoff and the close.
 - All copy inside the TikTok / Reels / Shorts safe band (y 288–1248, x 120–888/780); a faint "119" fills the bottom band as decoration.
 - Frame 0 already shows "ROMA NORTE · CDMX / Un edificio." (thumbnail hook).
-- Pool slices are drawn the same size on purpose: whether 22% / 5% / 5% apply to gross or in cascade is not confirmed.
+- Pool slices are to scale: the client confirmed 22% / 5% / 5% all apply to gross rent, so 68% remains to distribute.
 - Estimate disclaimer is on screen for the whole yield scene; the full legal note holds ~8.6 s on the closing card (reason the film grew from 44.4 s to 48 s).
 
 ## Measured vs looked at
@@ -15,7 +15,8 @@ Rebuild in HyperFrames (Apache-2.0) of the approved Remotion cut, so no Remotion
 - Snapshots and rendered frames reviewed; audio measured, not heard.
 
 ## Weakest shot
-- Hook: type-only on a flat ground. With more time: a real photo of the façade behind it.
+- Hook now uses the façade render from the architecture deck (ZACATECAS CIERRE ARQUITECTÓNICO, p. 12) with a slow push and a dark scrim under the copy.
+- Weakest shot now: the building line drawing in scene 2 repeats the façade in a simpler style; it could become a crop of the render instead.
 
 ## Files
 - music.py regenerates assets/music.wav (numpy only).

@@ -9,34 +9,35 @@
     #root .bg { position: absolute; inset: 0; }
     #root .col { position: absolute; left: 130px; width: 640px; }
     #root .wm { position: absolute; left: 90px; top: 1330px; font-family: 'Fraunces', serif; font-size: 560px; line-height: 1; letter-spacing: -20px; opacity: .07; white-space: nowrap; }
-    #hook-bg { background: var(--cream); }
-    #hook-tag { top: 470px; font-size: 32px; letter-spacing: 6px; font-weight: 700; color: var(--terra); }
-    #hook-lines { top: 540px; font-size: 86px; line-height: 1.02; color: var(--ink); }
+    #hook-bg { background: var(--ink); }
+    #hook-photo { position: absolute; inset: 0; overflow: hidden; }
+    #hook-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 52% 50%; transform-origin: 50% 40%; }
+    #hook-scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(43,36,32,0) 0%, rgba(43,36,32,0) 32%, rgba(43,36,32,.78) 50%, rgba(43,36,32,.9) 70%, rgba(43,36,32,.55) 100%); }
+    #hook-tag { top: 820px; font-size: 32px; letter-spacing: 6px; font-weight: 700; color: var(--gold); }
+    #hook-lines { top: 875px; font-size: 80px; line-height: 1.02; color: var(--cream); }
     #hook-lines p { margin: 0; }
-    #hook-l3 { color: var(--terra); margin-top: 18px !important; }
-    #hook-rule { top: 1010px; height: 8px; background: var(--terra); transform-origin: left center; }
+    #hook-l3 { color: var(--gold); margin-top: 18px !important; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-bg" class="bg"></div>
-    <div id="hook-wm" class="wm" style="color:var(--ink)" data-layout-ignore>119</div>
+    <div id="hook-photo"><img id="hook-img" src="assets/fachada.jpg" alt="Render de la fachada de Zacatecas 119" /></div>
+    <div id="hook-scrim"></div>
     <div id="hook-tag" class="col">ROMA NORTE · CDMX</div>
     <div id="hook-lines" class="col serif">
       <p id="hook-l1">Un edificio.</p>
       <p id="hook-l2">Varios inversionistas.</p>
       <p id="hook-l3" class="it">Así funciona.</p>
     </div>
-    <div id="hook-rule" class="col"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     const E = "expo.out";
     const rise = (sel, at, y = 50, d = 0.7) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: E }, at);
-    // Frame 0 is the thumbnail: the tag and the first line are already on screen.
+    // Frame 0 is the thumbnail: the façade, the tag and the first line are already on screen.
+    tl.fromTo("#hook-img", { scale: 1.12 }, { scale: 1.0, duration: 4.8, ease: "sine.out" }, 0);
     tl.fromTo("#hook-l1", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
     rise("#hook-l2", 0.9);
     rise("#hook-l3", 2.0);
-    tl.fromTo("#hook-rule", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: E }, 2.3);
-    tl.fromTo("#hook-wm", { x: 0 }, { x: -60, duration: 4.8, ease: "none" }, 0);
     tl.set({}, {}, 4.8);
     window.__timelines["hook"] = tl;
   </script>
